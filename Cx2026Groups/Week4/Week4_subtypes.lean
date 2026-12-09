@@ -47,9 +47,10 @@ Prove that $`-22` is an even number
 -/
 
 example : Even (-22) := by
-  sorry
+  change ∃ r, -22 = r + r
+  use -11
+  norm_num
   done
-
 /-!
 ## Exercise s.2
 
