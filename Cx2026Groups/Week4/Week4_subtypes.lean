@@ -61,7 +61,9 @@ Show that if $`n` is an even integer, then so is $`n + 6`.  For this, you can us
 example (n : ℤ) : Even n → Even (n + 6) := by
   intro h
   obtain ⟨r, hr⟩ := h
-  sorry
+  use r + 3
+  rw[hr]
+  ring
   done
 
 /-!
@@ -89,9 +91,13 @@ What do you notice about this proof compared with the proof that if $`n` is even
 $`n + 6`?
 -/
 
-example (n : ℤ) : n ∈ EvenSet → EvenSet (n + 6) := by
+example (n : ℤ) : n ∈ EvenSet → (n+6) ∈ EvenSet := by
   intro h
-  sorry
+  obtain ⟨r, hr⟩ := h
+  use r+3
+  rw[hr]
+  ring
+  done
 
 /-!
 Finally, we introduce the _type_ of even integers.
@@ -123,7 +129,11 @@ example : EvenInts where
     change ∃ r, 10 = r + r
     use 5
     norm_num
-
+/-
+example (h:False) (a b c d : ℕ ) : ¬(a ^ d + b ^d = c^d) := by
+  contradiction
+  done
+-/
 /-!
 An alternative method for creating an element of type `EvenInts` is to give a tactic-based
 construction. We use the `refine` tactic here. `refine ⟨10, ?_⟩` says to Lean, "Create an element
@@ -218,7 +228,9 @@ Complete the proof below that `add` is commutative. Take inspiration from the pr
 -/
 
 example (n m : EvenInts) : add n m = add m n := by
-  sorry
+  apply Subtype.ext
+  change n.val + m.val = m.val + n.val
+  ring
   done
 
 end cx_2026
